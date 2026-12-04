@@ -661,10 +661,13 @@ class tasmotaPlugin(octoprint.plugin.SettingsPlugin,
 	def get_api_commands(self):
 		return {'turnOn': ["ip", "idx"], 'turnOff': ["ip", "idx"], 'checkSetOption26': ["ip", "username", "password"],
 				'setSetOption26': ["ip", "username", "password"], 'enableAutomaticShutdown': [],
-				'disableAutomaticShutdown': [], 'abortAutomaticShutdown': []}
+				'disableAutomaticShutdown': [], 'abortAutomaticShutdown': [], 'checkStatus': ["ip", "idx"]}
 
 	def on_api_command(self, command, data):
 		self._tasmota_logger.debug(data)
+		if command == 'checkStatus' and Permissions.PLUGIN_TASMOTA_VIEW.can():
+			return flask.jsonify(self.check_status("{ip}".format(**data), "{idx}".format(**data)))
+
 		if not Permissions.PLUGIN_TASMOTA_CONTROL.can():
 			return flask.make_response("Insufficient rights", 403)
 
