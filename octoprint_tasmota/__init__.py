@@ -297,7 +297,7 @@ class tasmotaPlugin(octoprint.plugin.SettingsPlugin,
 			]
 
 		return {'js': ["js/jquery-ui.min.js", "js/knockout-sortable.1.2.0.js", "js/fontawesome-iconpicker.js",
-					   "js/ko.iconpicker.js", "js/plotly-latest.min.js", "js/knockout-bootstrap.min.js",
+					   "js/ko.iconpicker.js", "js/plotly.min.js", "js/knockout-bootstrap.min.js",
 					   "js/ko.observableDictionary.js", "js/tasmota.js"],
 				'css': css}
 
